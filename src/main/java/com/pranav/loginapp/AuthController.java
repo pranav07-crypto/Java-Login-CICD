@@ -4,6 +4,7 @@ package com.pranav.loginapp;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -11,8 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @Controller
 public class AuthController {
 
-    private final Map<String, String> users =
-            new ConcurrentHashMap<>();
+    private final Map<String, String> users = new ConcurrentHashMap<>();
 
     @GetMapping("/")
     public String home() {
@@ -27,6 +27,11 @@ public class AuthController {
     @GetMapping("/register")
     public String registerPage() {
         return "register";
+    }
+
+    @GetMapping("/forgot-password")
+    public String forgotPassword() {
+        return "forgot-password";
     }
 
     @PostMapping("/register")
